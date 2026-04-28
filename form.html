@@ -3,17 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tech Community</title>
+    <title>Tech Community Form Anggota</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1 style="text-align: center;">Silahkan Isi Data Anda Disini</h1>
-    <form action="" style="table-layout: auto;" style="text-align: center;">
-        Nama: <input type="text" name="" id=""> 
-        Email:<input type="email" name="" id="">
-        Bidang Minat:
-        <input type="checkbox" name="" id=""> Data Base
-        <input type="checkbox" name="" id=""> Jaringan
-        <input type="checkbox" name="" id=""> Pemrograman
+    <header>
+        <h1>Form Pendaftaran Anggota</h1>
+        <p>Silahkan isi data dengan lengkap</p>
+    </header>
+
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./form.html">Form Anggota</a>
+        <a href="./gallery.html">Multimedia</a>
+    </nav>
+
+    <main>
+    <div class="container">
+
+    <div class="card">
+    <h2>Isi Data Anda</h2>
+
+    <form id="myForm">
+
+    <label>Nama</label>
+    <input type="text" id="nama" required>
+
+    <label>Email</label>
+    <input type="email" id="email" required>
+
+    <label>Bidang Minat</label>
+    <select id="minat" required>
+    <option value="">-- Pilih Bidang Minat --</option>
+    <option>Programming</option>
+    <option>Database</option>
+    <option>Jaringan</option>
+    </select>
+
+    <button type="submit">Submit</button>
+
     </form>
+    </div>
+
+    <div class="card">
+    <h2>Hasil Input</h2>
+    <div id="hasil">Belum ada data masuk.</div>
+    </div>
+
+    </div>
+    </main>
+
+    <script>
+    let dataAnggota = [];
+
+    document.getElementById("myForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    let nama = document.getElementById("nama").value;
+    let email = document.getElementById("email").value;
+    let minat = document.getElementById("minat").value;
+
+    let dataBaru = {
+    nama:nama,
+    email:email,
+    minat:minat
+    };
+
+    dataAnggota.push(dataBaru);
+
+    alert("Data berhasil disimpan!");
+
+    document.getElementById("hasil").innerHTML = `
+    <b>Nama:</b> ${nama}<br>
+    <b>Email:</b> ${email}<br>
+    <b>Bidang Minat:</b> ${minat}
+    `;
+
+    this.reset();
+    });
+    </script>
+
+    <footer>
+    ©2026TechCommunity
+    </footer>
 </body>
 </html>

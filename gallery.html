@@ -3,11 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tech Community Multimedia</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <img src="" alt="">
-    <video src=""></video>
-    <audio src=""></audio>
+    <header>
+        <h1>Halaman Multimedia</h1>
+        <p>Selamat Datang di Halaman Multimedia kami!</p>
+    </header>
+
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./form.html">Form Anggota</a>
+        <a href="./gallery.html">Multimedia</a>
+    </nav>
+
+    <main>
+    <div class="container">
+
+    <div class="card">
+        <h2>Pohon Teknologi</h2>
+
+        <img src="./assets/img/gambar.jpeg" alt="gambar komunitas">
+
+        <br><br>
+
+        <button onclick="infoPage()">Informasi Halaman</button>
+    </div>
+
+    <div class="card">
+        <h2>Video Motivasi</h2>
+
+        <video width="100%" controls>
+            <source src="./assets/video/video.mp4" type="video/mp4">
+            Browser Anda tidak mendukung video.
+        </video>
+    </div>
+
+    <div class="card">
+        <h2>Alunan Musik Piano</h2>
+
+        <audio id="musik" controls>
+            <source src="./assets/audio/piano.mp3" type="audio/mpeg">
+            Browser Anda tidak mendukung audio.
+        </audio>
+
+        <br><br>
+
+        <button onclick="playAudio()">Play</button>
+        <button onclick="pauseAudio()">Pause</button>
+    </div>
+
+    </div>
+    </main>
+
+    <script>
+    function playAudio(){
+        document.getElementById("musik").play();
+    }
+
+    function pauseAudio(){
+        document.getElementById("musik").pause();
+    }
+
+    function infoPage(){
+        alert("Selamat datang di website resmi Tech Community! ini adalah halaman Multimedia yang akan membawa Anda untuk melihat beberapa isi dari Gallery kami.");
+    }
+    </script>
+
+    <footer>
+    ©2026TechCommunity
+    </footer>
 </body>
 </html>

@@ -4,30 +4,74 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tech Community</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1 style="text-align: center;">Tech Community</h1>
-    <h2 style="text-align: center;">Bersama Anak Bangsa, Membangun Cerita!</h2>
-    <p style="text-align: center;">
-        Halo! Ini adalah Tech Community.
-        Komunitas ini dibuat dengan tujuan untuk mengajak seluruh
-        anak bangsa yang tertarik di bidang teknologi untuk
-        membangun dan mengembangkan hal-hal baru bersama Tech Community.
-    </p>
+    <header>
+        <h1>Tech Community</h1>
+        <p>Bersama Anak Bangsa, Membangun Cerita!</p>
+    </header>
 
-    <div>
+    <nav>
+        <a href="./index.html">Home</a>
+        <a href="./form.html">Form Anggota</a>
+        <a href="./gallery.html">Multimedia</a>
+    </nav>
+
+    <main>
+    <div class="container">
+
+    <div class="card">
+        <h2>Selamat Datang!</h2>
+        <p>
+            Tech Community adalah komunitas yang bertujuan
+            mengajak generasi muda Indonesia untuk belajar,
+            berkembang, serta berkolaborasi di bidang teknologi.
+            Website ini digunakan sebagai media informasi dan
+            pendaftaran anggota baru.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Data Anggota</h2>
+
         <table>
-            
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Email</th>
+                    <th>Bidang Minat</th>
+                </tr>
+            </thead>
+            <tbody id="anggotaTable"></tbody>
         </table>
     </div>
 
-    <div>
-        <a href="./form.html"></a>
-        <input type="button" value="Klik Untuk ke Halaman Form">
     </div>
-    <div>
-        <a href="./gallery.html"></a>
-        <input type="button" value="Klik Untuk ke Halaman Gallery">
-    </div>
+    </main>
+
+    <script>
+    let anggota = [
+        {nama:"Hani", email:"IsnaHabibah@gmail.com", minat:"Programming"},
+        {nama:"Nurul", email:"NurulNajat@gmail.com", minat:"Database"},
+        {nama:"Beby", email:"BebyAyu@gmail.com", minat:"Jaringan"}
+    ];
+
+    let table = document.getElementById("anggotaTable");
+
+    anggota.forEach(data=>{
+    table.innerHTML += `
+    <tr>
+    <td>${data.nama}</td>
+    <td>${data.email}</td>
+    <td>${data.minat}</td>
+    </tr>
+    `;
+    });
+    </script>
+
+    <footer>
+    ©2026TechCommunity
+    </footer>
 </body>
 </html>
